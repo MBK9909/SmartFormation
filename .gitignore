@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Builds
+frontend/build/
+backend/dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Env
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Prisma
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# Uploads (avatars, etc.)
+backend/uploads/
+
+# Coverage
+coverage/

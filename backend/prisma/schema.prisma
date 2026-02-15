@@ -1,0 +1,250 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ===== ENUMS =====
+enum UserRole {
+  ADMIN
+  FORMATEUR
+  TECHNICIEN
+}
+
+enum QuizStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ===== MODELS =====
+
+/// Utilisateur système (Admin, Formateur, Technicien)
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  password  String
+  firstName String
+  lastName  String
+  role      UserRole  @default(TECHNICIEN)
+  company   String?
+  avatarUrl String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  formations       Formation[]
+  progressions     Progression[]
+  quizResponses    QuizResponse[]
+
+  @@map("users")
+}
+
+/// Formation (cours)
+model Formation {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  category    String
+  level       String    @default("BEGINNER")
+  duration    Int       // durée en heures
+  coverImage  String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  createdById Int
+  published   Boolean   @default(false)
+
+  // Relations
+  createdBy      User       @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  modules        Module[]
+  progressions   Progression[]
+  statistics     FormationStats?
+
+  @@map("formations")
+}
+
+/// Module d'une formation
+model Module {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  order       Int
+  content     String    // Contenu markdown ou HTML
+  videoUrl    String?
+  duration    Int       // durée en minutes
+  formationId Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  formation     Formation   @relation(fields: [formationId], references: [id], onDelete: Cascade)
+  quizzes       Quiz[]
+  progressions  ModuleProgress[]
+
+  @@map("modules")
+}
+
+/// Quiz associé à un module
+model Quiz {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String?
+  moduleId    Int
+  status      QuizStatus  @default(DRAFT)
+  passingScore Int        @default(60)
+  timeLimit   Int?        // temps limite en secondes
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // Relations
+  module       Module        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questions    Question[]
+  responses    QuizResponse[]
+
+  @@map("quizzes")
+}
+
+/// Question de quiz
+model Question {
+  id          Int       @id @default(autoincrement())
+  quizId      Int
+  text        String
+  type        String    @default("MULTIPLE_CHOICE") // MULTIPLE_CHOICE, TRUE_FALSE, SHORT_ANSWER
+  order       Int
+  points      Int       @default(1)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  quiz        Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options     QuestionOption[]
+  answers     UserAnswer[]
+
+  @@map("questions")
+}
+
+/// Option de réponse pour une question
+model QuestionOption {
+  id         Int     @id @default(autoincrement())
+  questionId Int
+  text       String
+  isCorrect  Boolean @default(false)
+  order      Int
+
+  // Relations
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("question_options")
+}
+
+/// Réponse d'un utilisateur à une question
+model UserAnswer {
+  id         Int    @id @default(autoincrement())
+  questionId Int
+  responseId Int
+  selectedOptionId Int?
+  textAnswer String?
+
+  // Relations
+  question       Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  quizResponse   QuizResponse  @relation(fields: [responseId], references: [id], onDelete: Cascade)
+
+  @@map("user_answers")
+}
+
+/// Réponse complète d'un utilisateur à un quiz
+model QuizResponse {
+  id            Int       @id @default(autoincrement())
+  quizId        Int
+  userId        Int
+  score         Int
+  maxScore      Int
+  percentage    Float
+  passed        Boolean
+  timeSpent     Int?      // en secondes
+  completedAt   DateTime
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  quiz       Quiz        @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers    UserAnswer[]
+
+  @@map("quiz_responses")
+  @@unique([quizId, userId, createdAt])
+}
+
+/// Progression globale d'un utilisateur dans une formation
+model Progression {
+  id            Int       @id @default(autoincrement())
+  userId        Int
+  formationId   Int
+  progress      Float     @default(0) // Pourcentage 0-100
+  status        String    @default("IN_PROGRESS") // IN_PROGRESS, COMPLETED, ABANDONED
+  lastAccessed  DateTime  @default(now())
+  completedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  formation Formation @relation(fields: [formationId], references: [id], onDelete: Cascade)
+  modules   ModuleProgress[]
+
+  @@map("progressions")
+  @@unique([userId, formationId])
+}
+
+/// Progression par module
+model ModuleProgress {
+  id            Int       @id @default(autoincrement())
+  progressionId Int
+  moduleId      Int
+  completed     Boolean   @default(false)
+  completedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  progression Progression @relation(fields: [progressionId], references: [id], onDelete: Cascade)
+  module      Module      @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@map("module_progress")
+}
+
+/// Statistiques globales par formation
+model FormationStats {
+  id                   Int       @id @default(autoincrement())
+  formationId          Int       @unique
+  totalEnrolled        Int       @default(0)
+  totalCompleted       Int       @default(0)
+  averageScore         Float     @default(0)
+  averageProgress      Float     @default(0)
+  completionRate       Float     @default(0)
+  lastUpdated          DateTime  @updatedAt
+
+  // Relations
+  formation Formation @relation(fields: [formationId], references: [id], onDelete: Cascade)
+
+  @@map("formation_stats")
+}
+
+/// Recommandations personnalisées pour un utilisateur
+model Recommendation {
+  id              Int       @id @default(autoincrement())
+  userId          Int       @unique
+  recommendedModules String[] // IDs de modules recommandés
+  reason          String    // Raison de la recommandation
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("recommendations")
+}
