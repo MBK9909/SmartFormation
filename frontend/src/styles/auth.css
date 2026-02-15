@@ -1,0 +1,127 @@
+/* ─── Auth Pages ─── */
+.auth-page {
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+}
+.auth-container-wide {
+  max-width: 480px;
+}
+
+.auth-card {
+  background: #fff;
+  padding: 36px 32px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* Brand */
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.auth-brand h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.auth-logo {
+  font-size: 1.6rem;
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #0f172a;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.auth-desc {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.88rem;
+  margin-bottom: 24px;
+}
+
+/* Form */
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+.auth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.auth-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.auth-opt {
+  font-weight: 400;
+  color: #94a3b8;
+}
+.auth-field input {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1e293b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.auth-field input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.auth-link {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+.auth-link:hover {
+  color: #4338ca;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+  .auth-row {
+    grid-template-columns: 1fr;
+  }
+}

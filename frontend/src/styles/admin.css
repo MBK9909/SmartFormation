@@ -1,0 +1,433 @@
+/* ── Admin Panel ── */
+.admin-page {
+  padding: 28px 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.admin-hero h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.admin-hero p {
+  color: #64748b;
+}
+
+.admin-hero-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.admin-hs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.admin-hn {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.admin-c-admin { color: #dc2626; }
+.admin-c-formateur { color: #d97706; }
+.admin-c-tech { color: #4f46e5; }
+
+.admin-hl {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Filters */
+.admin-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.admin-search {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-search:focus {
+  border-color: #c7d2fe;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.admin-role-filter {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  outline: none;
+  background: #fff;
+  min-width: 180px;
+}
+
+/* User list */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-user-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.2s ease;
+}
+
+.admin-user-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.admin-user-card.expanded {
+  border-color: #c7d2fe;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.1);
+}
+
+.admin-user-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.admin-user-row:hover {
+  background: #f8fafc;
+}
+
+.admin-user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-avatar-initials {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-user-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.admin-user-email {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.role-admin { background: #fef2f2; color: #dc2626; }
+.role-formateur { background: #fffbeb; color: #d97706; }
+.role-technicien { background: #eef2ff; color: #4f46e5; }
+
+.admin-user-counts {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.admin-user-arrow {
+  font-size: 11px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* Detail panel */
+.admin-user-detail {
+  border-top: 1px solid #e2e8f0;
+  padding: 18px;
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-detail-loading {
+  text-align: center;
+  padding: 24px;
+  color: #64748b;
+}
+
+.admin-detail-section h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.admin-role-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Progress list */
+.admin-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-progress-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.admin-progress-info {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-progress-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.admin-progress-meta {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.admin-progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.admin-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.admin-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.admin-progress-pct {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4f46e5;
+  min-width: 36px;
+  text-align: right;
+}
+
+.admin-status {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.st-done { color: #059669; }
+.st-prog { color: #d97706; }
+
+/* Quiz list */
+.admin-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-quiz-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.admin-quiz-title {
+  flex: 1;
+  color: #334155;
+}
+
+.admin-quiz-score {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-quiz-score.passed { color: #059669; }
+.admin-quiz-score.failed { color: #dc2626; }
+
+.admin-quiz-date {
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Certificates */
+.admin-cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-cert-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.admin-cert-date {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.admin-detail-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+
+/* Password reset */
+.admin-pw-reset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-pw-input {
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.admin-pw-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+}
+.admin-pw-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-empty {
+  color: #94a3b8;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.admin-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+  .admin-hero {
+    flex-direction: column;
+  }
+
+  .admin-user-row {
+    flex-wrap: wrap;
+  }
+
+  .admin-user-counts {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+
+  .admin-progress-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-progress-bar-wrap {
+    width: 100%;
+  }
+}
